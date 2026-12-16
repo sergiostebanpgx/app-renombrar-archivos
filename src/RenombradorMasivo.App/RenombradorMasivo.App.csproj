@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>RenombradorMasivo</AssemblyName>
+    <RootNamespace>RenombradorMasivo.App</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <!-- Modo oscuro de los controles nativos de Windows (API experimental de .NET 9/10). -->
+    <NoWarn>$(NoWarn);WFO5001</NoWarn>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Renombrador Masivo</AssemblyTitle>
+    <Description>Renombrado masivo, rápido y seguro de archivos</Description>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <!-- Publicación como un único .EXE autocontenido (no requiere instalar .NET). Ver build.ps1 -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RenombradorMasivo.Core\RenombradorMasivo.Core.csproj" />
+    <EmbeddedResource Include="Resources\app.ico" LogicalName="app.ico" />
+    <!-- DM Sans y Bricolage Grotesque (licencia OFL): instancias estáticas generadas con tools/make-fonts.py -->
+    <EmbeddedResource Include="Resources\Fonts\*.ttf" LogicalName="Fonts.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
